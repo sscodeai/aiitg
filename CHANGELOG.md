@@ -13,6 +13,7 @@ All notable changes to this project are documented here. The format follows
 - CI now uses `actions/checkout@v7` and `actions/setup-python@v7`, and tests Python 3.11–3.15.
 - Added `uv.lock` and switched CI and development setup to locked installs (`uv sync --locked --extra dev` / `uv sync --extra dev`).
 - Refreshed `uv.lock`: httpx 0.28.1 → 0.29.0, lxml 6.1.3 → 6.2.0, pypdf 7.1.1 → 7.2.0, uvicorn 0.54.0 → 0.55.0.
+- Refreshed `uv.lock` again: coverage 7.17.5 → 7.18.0, cryptography 50.0.2 → 51.0.1, idna 3.20 → 3.21, lxml 6.2.0 → 6.2.1, pydantic-settings 2.16.3 → 2.16.4, pypdf 7.2.0 → 7.3.1, reportlab 5.1.2 → 5.1.3, soupsieve 4.1.3 → 4.1.4, uvicorn 0.55.0 → 0.56.0, xlsxwriter 3.3.4 → 3.3.5.
 - Added a tag-triggered PyPI publishing workflow using Trusted Publishing, with the release checklist in `docs/releasing.md`.
 
 ## [0.4.0] — 2026-11-25
