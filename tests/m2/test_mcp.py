@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import shutil
+import sys
 from pathlib import Path
 from typing import Any
 
@@ -13,14 +14,12 @@ from mcp.client.stdio import stdio_client
 
 from tests.fixtures import builders
 
-REPO_ROOT = Path(__file__).resolve().parents[2]
-
 
 def _mcp_command() -> str:
-    """Prefer the project venv, fall back to the console script installed on PATH (CI)."""
-    local = REPO_ROOT / ".venv" / "bin" / "aiitg-mcp"
-    if local.exists():
-        return str(local)
+    """Prefer the console script installed alongside the running interpreter."""
+    local = shutil.which("aiitg-mcp", path=str(Path(sys.executable).parent))
+    if local:
+        return local
     found = shutil.which("aiitg-mcp")
     if found:
         return found
