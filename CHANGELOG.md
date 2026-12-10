@@ -9,7 +9,7 @@ All notable changes to this project are documented here. The format follows
 ### Changed
 
 - Fixed the MCP smoke test to run the `aiitg-mcp` console script from the active test environment instead of always preferring the repository `.venv`. This prevents the test from exercising a different dependency set than the one under test.
-- Require `mcp>=1,<2`; the previous `<2` bound allowed an incompatible pre-1.0 MCP release to be selected.
+- Migrated the MCP server from `FastMCP` to `MCPServer` and raised the dependency to `mcp>=2,<3`. The stdio smoke test now runs against the active environment and passes with mcp 2.3.0.
 - CI now uses `actions/checkout@v7` and `actions/setup-python@v7`, and tests Python 3.11–3.15.
 - Added `uv.lock` and switched CI and development setup to locked installs (`uv sync --locked --extra dev` / `uv sync --extra dev`).
 - Refreshed `uv.lock`: httpx 0.28.1 → 0.29.0, lxml 6.1.3 → 6.2.0, pypdf 7.1.1 → 7.2.0, uvicorn 0.54.0 → 0.55.0.

@@ -53,7 +53,7 @@ External contract facts used for Mechanism A were read from the live Claude Code
 | Pipeline | `PipelineResult`, `process_file` | `src/aiitg/pipeline.py:34,56` | The single reuse point: scan → sanitize → label → default policy |
 | Approval | `ApprovalQueue.request/pending/approve/reject` | `src/aiitg/approval.py:24,31,57,66,69` | JSONL queue, pending entries carry report/decision/sanitized preview |
 | Audit | `AuditLog.record/read/count` | `src/aiitg/audit.py:20,27,52,68` | Append-only JSONL: file, kind, risk, summary, label, decision |
-| MCP | `scan_file`, `sanitize_file`, `trust_file`, `policy_file`, `serve` | `src/aiitg/mcp_server.py:35,53,64,71,93` | Explicit-call surface today; FastMCP tools return strings |
+| MCP | `scan_file`, `sanitize_file`, `trust_file`, `policy_file`, `serve` | `src/aiitg/mcp_server.py:35,53,64,71,93` | Explicit-call surface today; MCPServer tools return strings |
 | Library | `scan_file`, `process_file` exports | `src/aiitg/__init__.py:38`, `:19` | Public API; must stay backward compatible |
 | CLI | `scan`, `sanitize`, `trust`, `policy`, `audit`, `approvals`, `list-detectors`, `version` | `src/aiitg/cli/app.py:58,96,119,146,189,215,261,271` | Typer app; exit codes 0/1/2/3 documented in `README.md` |
 | Entry points | `aiitg`, `aiitg-mcp` | `pyproject.toml` `[project.scripts]` | Console scripts |
@@ -248,9 +248,9 @@ points its base URL at the proxy (for example `ANTHROPIC_BASE_URL=http://127.0.0
 Code, or `OPENAI_BASE_URL` / an OpenAI SDK `base_url` argument). The proxy inspects request bodies,
 scans document-like parts, then forwards with `httpx`.
 
-Dependency note: `mcp 1.30.0` already pulls `starlette`, `uvicorn`, `python-multipart`,
-`sse-starlette`, and `httpx` (verified via `importlib.metadata` in `.venv`). The proxy would still
-declare `starlette`, `uvicorn`, and `httpx` explicitly in a new `[project.optional-dependencies]`
+Dependency note: `mcp 2.3.0` already pulls `starlette`, `uvicorn`, `python-multipart`,
+`sse-starlette`, and `httpx2` (verified via `importlib.metadata` in `.venv`). The proxy would still
+declare `starlette`, `uvicorn`, and `httpx2` explicitly in a new `[project.optional-dependencies]`
 extra (`proxy`) so the core install stays as small as it is today.
 
 ### 3.2 Files to change / add
