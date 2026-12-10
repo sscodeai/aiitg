@@ -21,14 +21,14 @@ from __future__ import annotations
 import json
 
 import typer
-from mcp.server.fastmcp import FastMCP
+from mcp.server.mcpserver import MCPServer
 
 from aiitg import process_file
 from aiitg.policy import default_policy
 
 app = typer.Typer(add_completion=False)
 
-mcp = FastMCP("aiitg")
+mcp = MCPServer("aiitg")
 
 
 @mcp.tool()
